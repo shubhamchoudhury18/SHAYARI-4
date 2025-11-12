@@ -1,0 +1,266 @@
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a, #1c0a0a, #3a0a0a);
+  background-attachment: fixed;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+  user-select: none;
+}
+
+
+.envlope-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 260px;
+}
+
+#envelope {
+ 
+  position: relative;
+  width: 720px;
+  height: 450px;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  background-color: #d9534f;
+  box-shadow: 0 12px 55px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  transition: box-shadow 0.5s ease;
+
+  
+  perspective: 1000px;
+  transform-style: preserve-3d;
+
+  
+}
+
+
+.open#envelope {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 40px rgba(255, 80, 80, 0.5),
+      0 0 80px rgba(255, 50, 50, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(255, 100, 100, 0.8),
+      0 0 120px rgba(255, 70, 70, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 40px rgba(255, 80, 80, 0.5),
+      0 0 80px rgba(255, 50, 50, 0.2);
+  }
+}
+
+
+.front {
+  position: absolute;
+  width: 0;
+  height: 0;
+  z-index: 3;
+}
+
+.flap {
+  border-left: 360px solid transparent;
+  border-right: 360px solid transparent;
+  border-bottom: 200px solid transparent;
+  border-top: 250px solid #d9534f;
+  transform-origin: top;
+  pointer-events: none;
+}
+
+.pocket {
+  border-left: 360px solid #f5a3a2;
+  border-right: 360px solid #f5a3a2;
+  border-bottom: 210px solid #ff6f61;
+  border-top: 210px solid transparent;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+
+
+.letter {
+  position: relative;
+  background-color: #fff;
+  width: 92%;
+  margin: auto;
+
+ 
+  height: 81%;
+  top: (17% + 1 px ) ;
+  left: -0.3%;
+
+  border-radius: 10px;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.25);
+  color: #000;
+  transition: transform 0.6s ease, z-index 0.6s ease;
+  z-index: 1;
+  cursor: grab;
+  overflow: hidden;
+  padding: 28px 34px;
+}
+
+
+.shayari {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #000;
+  text-align: center;
+  white-space: pre-line;
+  margin: 0;
+}
+
+
+.open .flap {
+  transform: rotateX(180deg);
+  transition: transform 0.5s ease, z-index 0.6s;
+  z-index: 1;
+}
+.close .flap {
+  transform: rotateX(0deg);
+  transition: transform 0.5s 0.6s ease, z-index 1s;
+  z-index: 5;
+}
+.open .letter {
+  transform: translateY(-60px);
+  z-index: 3;
+}
+.close .letter {
+  transform: translateY(0);
+  z-index: 1;
+}
+
+.hearts {
+  position: absolute;
+  top: 220px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+.heart {
+  position: absolute;
+  bottom: 0;
+  right: 10%;
+  pointer-events: none;
+}
+.heart:before,
+.heart:after {
+  position: absolute;
+  content: "";
+  left: 60px;
+  top: 0;
+  width: 60px;
+  height: 90px;
+  background: #ff0040; /* brighter red-pink */
+  opacity: 0.9; /* make more visible */
+  filter: drop-shadow(0 0 8px #ff557f); /* subtle glow for visibility */
+  border-radius: 60px 60px 0 0;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+  pointer-events: none;
+}
+
+.heart:after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+.close .heart {
+  opacity: 0;
+  animation: none;
+}
+.a1 {
+  left: 20%;
+  transform: scale(0.8);
+  opacity: 1;
+  animation: slideUp 4s linear infinite,
+    sideSway 2s ease-in-out infinite alternate;
+}
+.a2 {
+  left: 55%;
+  transform: scale(1);
+  opacity: 1;
+  animation: slideUp 5s linear infinite,
+    sideSway 4s ease-in-out infinite alternate;
+}
+.a3 {
+  left: 10%;
+  transform: scale(0.9);
+  opacity: 1;
+  animation: slideUp 7s linear infinite,
+    sideSway 2s ease-in-out infinite alternate;
+}
+
+@keyframes slideUp {
+  0% {
+    top: 0;
+    opacity: 1;
+  }
+  100% {
+    top: -600px;
+    opacity: 0;
+  }
+}
+@keyframes sideSway {
+  0% {
+    margin-left: 0;
+  }
+  100% {
+    margin-left: 50px;
+  }
+}
+
+/* Buttons */
+.reset {
+  text-align: center;
+  margin-top: 200px;
+}
+.reset button {
+  font-weight: 800;
+  transition: all 0.1s linear;
+  background-color: transparent;
+  border: solid 2px #d9534f;
+  border-radius: 4px;
+  color: #d9534f;
+  font-size: 15px;
+  text-transform: uppercase;
+  margin: 5px;
+  padding: 12px 18px;
+  min-width: 130px;
+  cursor: pointer;
+}
+.reset button:hover {
+  background-color: #d9534f;
+  color: #fff;
+}
+
+/* Background image setup */
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100vh;
+
+  /* Your new background */
+  background: url("bg.png") no-repeat center center fixed;
+  background-size: cover;
+
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
